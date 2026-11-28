@@ -1,91 +1,37 @@
-import 'dart:io';
 
-void main() {
-  print('====================================');
-  print('       QUIZ DE CONHECIMENTOS GERAIS');
-  print('====================================');
-  print('Bem-vindo ao nosso quiz!');
-  print('Teste seus conhecimentos!');
-  print('');
 
-  stdout.write('Digite seu nome: ');
-  String nome = stdin.readLineSync() ?? 'Jogador';
+# Quiz de Conhecimentos Gerais
 
-  int acertos = 0;
+Quiz de conhecimentos gerais desenvolvido em Dart para o Desafio 2 da Trilha de Desenvolvimento Mobile.
 
-  List<Map<String, dynamic>> perguntas = [
-    {
-      'pergunta': 'Qual é o maior planeta do Sistema Solar?',
-      'alternativas': ['A) Terra', 'B) Marte', 'C) Jupiter', 'D) Venus'],
-      'resposta': 'C'
-    },
-    {
-      'pergunta': 'Quantos lados tem um hexagono?',
-      'alternativas': ['A) 5', 'B) 6', 'C) 7', 'D) 8'],
-      'resposta': 'B'
-    },
-    {
-      'pergunta': 'Qual é a capital do Brasil?',
-      'alternativas': ['A) Sao Paulo', 'B) Rio de Janeiro', 'C) Salvador', 'D) Brasilia'],
-      'resposta': 'D'
-    },
-    {
-      'pergunta': 'Qual animal é conhecido como rei da selva?',
-      'alternativas': ['A) Tigre', 'B) Elefante', 'C) Leao', 'D) Girafa'],
-      'resposta': 'C'
-    },
-    {
-      'pergunta': 'Qual planeta é conhecido como planeta vermelho?',
-      'alternativas': ['A) Marte', 'B) Saturno', 'C) Mercurio', 'D) Netuno'],
-      'resposta': 'A'
-    }
-  ];
+## Sobre o projeto
 
-  for (int i = 0; i < perguntas.length; i++) {
-    print('');
-    print('------------------------------------');
-    print('Pergunta ${i + 1} de ${perguntas.length}');
-    print(perguntas[i]['pergunta']);
+O projeto consiste em um quiz interativo com cinco perguntas de conhecimentos gerais. O jogador informa seu nome, responde às perguntas de múltipla escolha e, ao final, recebe sua pontuação e uma mensagem de incentivo de acordo com seu desempenho.
 
-    for (String alternativa in perguntas[i]['alternativas']) {
-      print(alternativa);
-    }
+## Funcionalidades
 
-    String resposta;
-    do {
-      stdout.write('Resposta (A, B, C ou D): ');
-      resposta = (stdin.readLineSync() ?? '').trim().toUpperCase();
+- Entrada do nome do jogador.
+- Cinco perguntas de conhecimentos gerais.
+- Quatro alternativas por pergunta.
+- Validação das respostas (A, B, C ou D).
+- Contagem de acertos.
+- Resultado final e mensagens de incentivo.
 
-      if (!['A', 'B', 'C', 'D'].contains(resposta)) {
-        print('Resposta invalida! Digite A, B, C ou D.');
-      }
-    } while (!['A', 'B', 'C', 'D'].contains(resposta));
+## Tecnologias utilizadas
 
-    if (resposta == perguntas[i]['resposta']) {
-      print('Parabens! Voce acertou!');
-      acertos++;
-    } else {
-      print('Resposta incorreta!');
-      print('A resposta correta era ${perguntas[i]['resposta']}.');
-    }
-  }
+- Dart
+- OneCompiler
 
-  print('');
-  print('====================================');
-  print('           RESULTADO FINAL');
-  print('====================================');
-  print('$nome, voce acertou $acertos de 5 perguntas!');
+## Como executar
 
-  if (acertos == 5) {
-    print('Excelente! Voce acertou todas!');
-  } else if (acertos >= 3) {
-    print('Muito bem! Voce foi muito bem no quiz!');
-  } else if (acertos >= 1) {
-    print('Bom trabalho! Continue estudando!');
-  } else {
-    print('Nao desista! Tente novamente!');
-  }
+1. Acesse o OneCompiler (Dart).
+2. Cole o código do arquivo main.dart.
+3. Clique em RUN para executar.
+4. Digite seu nome e responda às perguntas.
 
-  print('====================================');
-  print('Obrigado por jogar!');
-}
+## Objetivo
+
+Praticar os conceitos básicos de programação em Dart, como variáveis, listas, estruturas condicionais, laços de repetição e entrada e saída de dados.
+
+---
+Desenvolvido para o Desafio 2 da Trilha de Desenvolvimento Mobile.
